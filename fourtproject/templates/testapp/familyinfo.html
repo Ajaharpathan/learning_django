@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            height: 200px;
+            width: 400px;
+            border:2px solid red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>This is Family Information</h1>
+
+    {% if Family %}
+
+    <table>
+        <tr>
+            <th>Fno</th>
+            <th>Fname</th>
+            <th>Faddress</th>
+        </tr>
+        {% for fm in Family %}
+        <tr>
+            <td>{{fm.fno}}</td>
+            <td>{{fm.fname}}</td>
+            <td>{{fm.faddress}}</td>
+        </tr>
+        {% endfor %}
+        
+    </table>
+   {% else %}
+   <h1>Record not Found</h1> 
+
+{% endif %}   
+</body>
+</html>
