@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         table{
+            border:2px solid red;
+            height: 200px;
+            width: 400px;
+         }
+
+    </style>
+</head>
+<body>
+    <h1>This is Ajahar Pathan Site</h1>
+
+     <hr>
+
+     <h2>Welcome to my site</h2>
+
+{% if Personal %}
+<table>
+
+    <tr>
+        <th>Phone</th>
+        <th>Name</th>
+        <th>Address</th>
+    </tr>
+    {% for ps in Personal %}
+    <tr>
+        <td>{{ps.pno}}</td>
+        <td>{{ps.pname}}</td>
+        <td>{{ps.paddress}}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+      <h1>No Record Found</h1>
+{%endif%}
+</body>
+</html>
