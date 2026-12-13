@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            height: 200px;
+            width: 400px;
+            border:2px solid red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>This is Employee Information</h1>
+
+    {% if Employee %}
+
+    <table>
+        <tr>
+            <th>Eno</th>
+            <th>Ename</th>
+            <th>Ephone</th>
+        </tr>
+        {% for fm in Employee %}
+        <tr>
+            <td>{{fm.eid}}</td>
+            <td>{{fm.ename}}</td>
+            <td>{{fm.ephone}}</td>
+        </tr>
+        {% endfor %}
+        
+    </table>
+   {% else %}
+   <h1>Record not Found</h1> 
+
+{% endif %}   
+</body>
+</html>
