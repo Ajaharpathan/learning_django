@@ -27,15 +27,37 @@ def insert(request):
 def home(request):
     return render(request,'testapp/home.html')
 
+# def update(request,id):
+#     en=108
+#     enm="Anna"
+#     esl=55000
+#     emp=Employee(id=id,eno=en,ename=enm,esal=esl)
+#     emp.save()
+#     return HttpResponseRedirect('/empinfo/')
+#     return render(request,'testapp/updateemp.html',{'id':id})
+
+
 def update(request,id):
-    en=108
-    enm="Anna"
-    esl=55000
-    emp=Employee(id=id,eno=en,ename=enm,esal=esl)
-    emp.save()
-    return render(request,'testapp/updateemp.html',{'id':id})
+    if request.method == "POST":
+       #eid=request.POST['txt1']
+       eid=request.POST.get('txt1')
+       en=request.POST.get('txt2')
+       enm=request.POST.get('txt3')
+       esl=request.POST.get('txt4')
+       emp=Employee(id=eid,eno=en,ename=enm,esal=esl)
+       emp.save()
+       return HttpResponse('success')
+    
+    else:
+        emp=Employee.objects.get(id=id)
+
+    return render(request, 'testapp/updateemp.html')
+
+
+
+
 
 def delete(request,id):
     emp=Employee.objects.get(id=id)
     emp.delete()
-    return HttpResponse("<h1>delete success</h1>")
+    return HttpResponseRedirect("/empinfo")
