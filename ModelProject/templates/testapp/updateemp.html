@@ -6,15 +6,13 @@
 </head>
 <body>
 <h1>Update Employee</h1>
-<h2>Employee id:{{id}}</h2>
-
 <form name="frm1" action="" method="post">
    {% csrf_token %}
-    <label>Employee id:</label><input type="text" name="txt1" value=""/><br><br>
-     <label>Employee no:</label><input type="text" name="txt2" value=""/><br><br>
-     <label>Employee name:</label><input type="text" name="txt3" value=""/><br><br>
-     <label>Employee sal:</label><input type="text" name="txt4" value=""/><br><br>
-      <input type="submit" value="submit"/>
+    <label>Employee id:</label><input type="text" name="txt1" value="{{emp.id}}"/><br><br>
+     <label>Employee no:</label><input type="text" name="txt2" value="{{emp.eno}}"/><br><br>
+     <label>Employee name:</label><input type="text" name="txt3" value="{{emp.ename}}"/><br><br>
+     <label>Employee sal:</label><input type="text" name="txt4" value="{{emp.esal}}"/><br><br>
+      <input type="submit" value="update"/>
 </form>
 
 

@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from testapp.models import Employee
-from django.http import HttpResponse
+from django.http import HttpResponseRedirect
 # Create your views here.
 def empinfo(request):
     employee=Employee.objects.all()
@@ -38,7 +38,7 @@ def home(request):
 
 
 def update(request,id):
-    if request.method == "POST":
+    if request.method=="POST":
        #eid=request.POST['txt1']
        eid=request.POST.get('txt1')
        en=request.POST.get('txt2')
@@ -46,12 +46,12 @@ def update(request,id):
        esl=request.POST.get('txt4')
        emp=Employee(id=eid,eno=en,ename=enm,esal=esl)
        emp.save()
-       return HttpResponse('success')
+       return HttpResponseRedirect('success')
     
     else:
         emp=Employee.objects.get(id=id)
 
-    return render(request, 'testapp/updateemp.html')
+    return render(request, 'testapp/updateemp.html', {'emp':emp})
 
 
 
@@ -60,4 +60,4 @@ def update(request,id):
 def delete(request,id):
     emp=Employee.objects.get(id=id)
     emp.delete()
-    return HttpResponseRedirect("/empinfo")
+    return HttpResponseRedirect("/empinfo/")
