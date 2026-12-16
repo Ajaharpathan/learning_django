@@ -12,50 +12,63 @@
     <style>
         .bgc {
 
-            background-color:lightblue;
+            background-color: lightblue;
         }
     </style>
 </head>
 
 <body class="bgc">
 
-<body>
-
-<div class="container mt-5">
-
-    <h1 class="text-primary text-center mb-4">
-        Sending Mail
-    </h1>
-
-    <form method="post">
-
-        {% csrf_token %}
-
-        <div class="mb-3">
-            <label class="form-label">To:</label>
-            <input type="email" name="to"
-                   class="form-control">
-        </div>
-
-        <div class="mb-3 ">
-            
-                    <label> Messages:</label> <textarea name="frm" rows="10" cols="80" name="msg" ></textarea>
-
-        </div>
-<div class="d-flex justify-content-center">
-    <input type="submit" value="Send"
-           class="btn btn-success">
-</div>
-
-    </form>
-
-</div>
-
-</body>
-
-</div>
+    <body>
 
 
-</body>
+        <form method="post">
+            {% csrf_token %}
+
+
+            <div class=" mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+
+                        <div class=" text-center">
+                            <h3>Sending Email</h3>
+                        </div>
+                     
+                        <hr>
+
+
+
+
+
+                        <div class="mb-3">
+                            <label class="form-label">To:</label>
+                            <input type="email" name="to" class="form-control" placeholder="Enter email" />
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Message:</label>
+                            <textarea name="msg" class="form-control" rows="6" placeholder="Write your message here..."
+                                required></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg ">
+                                Send Email
+                            </button>
+                        </div>
+
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+    </body>
 
 </html>

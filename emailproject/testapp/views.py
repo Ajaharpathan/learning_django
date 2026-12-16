@@ -8,7 +8,7 @@ from django.conf import settings
 def send(request):
     if request.method == "POST":
         to=request.POST.get('to')
-        msg=request.POST.get("frm")
+        msg=request.POST.get("msg")
         send_mail("Testmail", msg, settings.EMAIL_HOST_USER, [to])
     return render(request, 'testapp/sendemail.html')
  
