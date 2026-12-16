@@ -20,5 +20,6 @@ from testapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('mail/', views.send)
+    path('mail/', views.send),
+    
 ]
