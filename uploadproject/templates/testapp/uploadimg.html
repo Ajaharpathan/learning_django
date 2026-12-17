@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 30px;
+        }
+
+        /* Upload Form */
+        form {
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        form input {
+            margin-top: 15px;
+        }
+
+        input[type="submit"] {
+            background-color: #2563eb;
+            color: white;
+            padding: 10px 35px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* input[type="submit"]:hover {
+            background-color: #1d4ed8;
+        } */
+
+        /* Image Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .image-box {
+            width: 300px;
+            height: 200px;
+            padding: 8px;
+            background-color: white;
+            border: 1px solid red;
+            border-radius: 10px;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .image-box:hover {
+            transform: scale(1.05);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .image-box {
+                width: 300px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Uploading Images</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form }}
+
+        <br>
+
+        <input type="submit" value="submit">
+    </form>
+
+    <div class="gallery">
+
+        {% for x in image %}
+        <div class="image-box">
+            <img src="{{ x.img.url }}" alt="Uploaded Image">
+        </div>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
