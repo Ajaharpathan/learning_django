@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+
+<h2>Register</h2>
+
+{% for message in messages %}
+<p style="color:red">{{ message }}</p>
+{% endfor %}
+
+<form method="post">
+    {% csrf_token %}
+    username: <input type="text" name="username" required> <br><br>
+
+    password: <input type="password" name="password1" required> <br><br>
+
+    confirmpassword: <input type="password" name="password2" required> <br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<br> <br>
+
+<a href="{% url 'login' %}">Already have an account? Login</a>
+
+</body>
+</html>

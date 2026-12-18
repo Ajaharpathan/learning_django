@@ -20,5 +20,22 @@ from testapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("stdinfo/", views.stdinfo)
+
+    path('stdinfo/', views.stdinfo, name='stdinfo'),
+
+    path('addstudent/', views.addstudent, name='addstudent'),
+
+
+    path(
+    'updatestudent/<int:id>/',views.updatestudent,name='updatestudent'),
+
+
+    path(
+    'deletestudent/<int:id>/',
+    views.deletestudent,
+    name='deletestudent'
+),
+
+
+
 ]

@@ -1,34 +1,180 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    
+
+    <title>Student Information</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-family:'Times New Roman', Times, serif;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+
+         table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 12px;
+    text-align: center;
+}
+
+th:nth-child(1),
+td:nth-child(1) {
+    width: 10%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 15%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 35%;
+    overflow-wrap: anywhere;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: 18%;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+    width: 22%;
+}
+
+.action-links {
+    white-space: nowrap;
+}
+
+.update-btn {
+    margin-right: 12px;
+    color: blue;
+    text-decoration: none;
+}
+
+.delete-btn {
+    margin-left: 12px;
+    color: red;
+    text-decoration: none;
+}
+
+
+
+
+        th, td {
+            border: 1px solid black;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        .add-btn {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 10px 15px;
+            background-color: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .update-btn {
+            background-color: orange;
+            color: black;
+            padding: 4px 8px;
+            text-decoration: none;
+            border-radius: 12px;
+        }
+
+         .delete-btn {
+            background-color: red;
+            color: black;
+            padding: 4px 7px;
+            text-decoration: none;
+            border-radius: 12px;
+        }
+    </style>
 </head>
+
 <body>
+
     <h1>Student Information</h1>
-{% if Student %}
-     <table style="height: 200px; width: 400px; border:2px solid red;">
+
+    <a href="{% url 'addstudent' %}" class="add-btn">
+        Add New Student
+    </a>
+
+    {% if Student %}
+
+    <table>
+
         <tr>
             <th>Student Id</th>
             <th>Student Number</th>
             <th>Student Name</th>
-            <th>Student Percentage</th> 
+            <th>Student Percentage</th>
+            <th>Action</th>
         </tr>
+
         {% for std in Student %}
+
         <tr>
-        <td>{{std.id}}</td>
-        <td>{{std.rno}}</td>
-        <td>{{std.name}}</td>
-        <td>{{std.per}}</td>
+            <td>{{ std.id }}</td>
+            <td>{{ std.rno }}</td>
+            <td>{{ std.name }}</td>
+            <td>{{ std.per }}%</td>
+
+           <td class="action-links">
+
+    <a href="{% url 'updatestudent' std.id %}"
+       class="update-btn">
+        Update
+    </a>
+
+    <a href="{% url 'deletestudent' std.id %}"
+       class="delete-btn">
+        Delete
+    </a>
+
+</td>
         </tr>
+
         {% endfor %}
-            
-     </table>
-{% else %}
-    <h1>Records not found</h1>
-{% endif %}
+
+    </table>
+
+    {% else %}
+
+        <h2 style="text-align:center;">
+            Records Not Found
+        </h2>
+
+    {% endif %}
+
 </body>
 </html>
